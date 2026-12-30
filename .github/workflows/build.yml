@@ -12,6 +12,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - run: mkdir -p lib && mv *.dart lib/
       - run: flutter create --platforms=android --project-name task_manager .
       - run: flutter pub get
       - run: flutter build apk --release
